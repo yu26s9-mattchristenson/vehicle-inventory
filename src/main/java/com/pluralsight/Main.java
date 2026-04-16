@@ -21,6 +21,7 @@ public class Main {
         numberOfVehicles = 6;
 
         String prompt = """
+
 What do you want to do?
 1 - List all vehicles
 2 - Search by make/model
@@ -37,7 +38,7 @@ Enter your command: """;
 
             switch (command){
                 case 1: //1 - List all vehicles
-                    listAllVehicles();
+                    listAllVehicles(vehicles, numberOfVehicles);
                     break;
                 case 2: //2 - Search by make/model
                     findVehiclesByMakeModel();
@@ -69,24 +70,48 @@ Enter your command: """;
 
     }
 
-    private static void listAllVehicles() {
+    private static void listAllVehicles(Vehicle[] vehicles, int numberOfVehicles) {
         System.out.println("List Vehicles");
+        displayVehicles(vehicles, numberOfVehicles);
+
+
+    }
+
+    private static void displayVehicles(Vehicle[] vehicles, int numberOfVehicles){
+
+        System.out.println("Vehicle ID   Make / Model        Color       Mileage        Price");
+        for(int i = 0; i < numberOfVehicles; i++){
+            Vehicle v = vehicles[i];
+            System.out.printf("%10d %-20s %-10s %10d %14.2f\n",
+                    v.getVehicleId(),
+                    v.getMakeModel(),
+                    v.getColor(),
+                    v.getOdometerReading(),
+                    v.getPrice());
+        }
+
+
+
     }
 
     private static void findVehiclesByMakeModel() {
         System.out.println("Search by Make Model");
+        //todo
     }
 
     private static void findVehiclesByPriceRange() {
         System.out.println("Search by Price");
+        //todo
     }
 
     private static void findVehiclesByColor() {
         System.out.println("Search by Color");
+        //todo
     }
 
     private static void addVehicle() {
         System.out.println("Add Vehicle");
+        //todo
     }
 
 
