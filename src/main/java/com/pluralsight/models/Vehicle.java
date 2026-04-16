@@ -56,5 +56,15 @@ public class Vehicle {
         this.price = price;
     }
 
+    @Override
+    public String toString() {
 
+      return  String.format("%10d %-20s %-10s %10d %14.2f",
+                    vehicleId,
+                    makeModel,
+                    color,
+                    odometerReading,
+                   price);
+
+    }
 }
