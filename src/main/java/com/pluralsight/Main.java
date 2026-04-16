@@ -30,13 +30,63 @@ What do you want to do?
 6 - Quit
 Enter your command: """;
 
-        int command = Console.promptForInt(prompt);
+      int command;
+
+        do{
+            command = Console.promptForInt(prompt);
+
+            switch (command){
+                case 1: //1 - List all vehicles
+                    listAllVehicles();
+                    break;
+                case 2: //2 - Search by make/model
+                    findVehiclesByMakeModel();
+                    break;
+                case 3: //3 - Search by price range
+                    findVehiclesByPriceRange();
+                    break;
+                case 4: //4 - Search by color
+                    findVehiclesByColor();
+                    break;
+                case 5: //5 - Add a vehicle
+                    addVehicle();
+                    break;
+                case 6: //6 - Quit
+                    // do nothing, loop will quite.
+                    break;
+                default:
+                    System.out.println("Invalid Command!  Please try again.");
+                    break;
+
+            }
+
+        } while (command != 6);
+
+        System.out.println("Goodbye!");
 
 
 
 
+    }
 
+    private static void listAllVehicles() {
+        System.out.println("List Vehicles");
+    }
 
+    private static void findVehiclesByMakeModel() {
+        System.out.println("Search by Make Model");
+    }
+
+    private static void findVehiclesByPriceRange() {
+        System.out.println("Search by Price");
+    }
+
+    private static void findVehiclesByColor() {
+        System.out.println("Search by Color");
+    }
+
+    private static void addVehicle() {
+        System.out.println("Add Vehicle");
     }
 
 
